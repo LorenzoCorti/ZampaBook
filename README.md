@@ -1,4 +1,4 @@
-# ZampaBook V0.6 — libretto sanitario per pet
+# ZampaBook V0.7 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -13,7 +13,7 @@ Nella cartella ZampaBook esegui `python -m http.server 8000`; visita http://loca
 
 ## Collaudo beta (da eseguire su iPhone e Android)
 - Installa e avvia dalla schermata Home. Verifica stato Offline pronto.
-- Crea Benito demo e un secondo pet di specie diversa, modifica anagrafica, foto e microchip; cambia profilo.
+- Crea un primo pet e un secondo pet di specie diversa, modifica anagrafica, foto e microchip; cambia profilo.
 - Aggiungi fotografie del libretto da fotocamera e galleria; verifica leggibilità.
 - Crea, modifica, completa e cancella appuntamenti; aggiungi una nota sanitaria.
 - Registra una vaccinazione e un antiparassitario; imposta un richiamo scaduto e verifica l'avviso nella Home.
@@ -42,5 +42,9 @@ Altro > Backup completo: Salva backup scarica un JSON completo; Condividi / invi
 
 ## V0.6 — Multi-specie
 - Interfaccia generica Pet; specie obbligatoria con suggerimenti e testo libero, razza facoltativa. Specie visibile nel profilo e nel PDF.
-- I profili e backup precedenti senza specie vengono riconosciuti come Cane; Benito demo resta un cane. I nomi interni dogs e la struttura IndexedDB/backup restano invariati per compatibilità.
+- I profili e backup precedenti senza specie vengono riconosciuti come Cane. I nomi interni dogs e la struttura IndexedDB/backup restano invariati per compatibilità.
 - Pubblicare sullo stesso URL GitHub Pages; esportare prima un backup e chiudere tutte le finestre prima di riaprire. Provare due specie, importare un vecchio backup e verificare il PDF.
+
+## V0.7 — Primo avvio senza demo
+- Rimosso il pulsante demo e la creazione del profilo dimostrativo. Il primo avvio propone solo Aggiungi pet. I profili già salvati non vengono eliminati.
+- Cache PWA aggiornata; database e formato backup invariati.
