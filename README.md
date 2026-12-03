@@ -1,2 +1,41 @@
-# ZampaBook
-Gestione Dati Pet
+# ZampaBook V0.2 — beta per telefoni
+PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
+
+## Pubblicazione HTTPS (consigliata per il primo test)
+1. Estrai lo ZIP. Apri https://app.netlify.com/drop e accedi con un account hosting se richiesto.
+2. Trascina la cartella ZampaBook (quella che contiene index.html) nel servizio di deploy statico. In alternativa usa GitHub Pages o un altro hosting statico HTTPS.
+3. Apri l'URL HTTPS assegnato, aspetta “Offline pronto” e verifica che la home sia visibile. Condividi lo stesso URL con gli amici. Non caricare backup o dati personali sull'hosting.
+4. iPhone: apri Safari, Condividi > Aggiungi alla schermata Home; se presente attiva Apri come app web. Android: apri Chrome, usa Installa app oppure il menu del browser. Il pulsante interno mostra le istruzioni quando il prompt nativo non è disponibile.
+5. Avvia dall'icona e verifica offline in modalità aereo. Conserva lo stesso URL/origine per gli aggiornamenti; cambiando dominio il database non viene trasferito automaticamente.
+
+## Prova locale PC
+Nella cartella ZampaBook esegui `python -m http.server 8000`; visita http://localhost:8000. Non usare file:// o l'indirizzo IP HTTP del PC per il test offline sul telefono: occorre HTTPS (localhost vale solo sul dispositivo che esegue il server).
+
+## Collaudo beta (da eseguire su iPhone e Android)
+- Installa e avvia dalla schermata Home. Verifica stato Offline pronto.
+- Crea Benito demo e un secondo cane, modifica anagrafica, foto e microchip; cambia profilo.
+- Aggiungi fotografie del libretto da fotocamera e galleria; verifica leggibilità.
+- Crea, modifica, completa e cancella appuntamenti; aggiungi una nota sanitaria.
+- Registra una vaccinazione e un antiparassitario; imposta un richiamo scaduto e verifica l'avviso nella Home.
+- Chiudi e riapri, attiva modalità aereo, ripeti lettura e inserimento dati. Riavvia l'app e verifica persistenza.
+- Esporta backup, salva in File/Download e verifica importazione, anche di un backup V0.1. Usa dati fittizi. Verifica che il ripristino sostituisca i dati solo dopo conferma.
+- Verifica aggiornamento dalla V0.1 sullo stesso dominio dopo chiusura di tutte le finestre dell'app.
+
+## Limitazioni
+Promemoria visibili nell'app, non notifiche programmate a app chiusa. I richiami sono date inserite dall'utente, non indicazioni mediche automatiche; le registrazioni storiche con richiami scaduti possono richiedere verifica manuale. Nessuna sincronizzazione. Backup JSON non cifrati; la cancellazione dei dati del browser o la rimozione dell'app può eliminare il database. Le foto HEIC dipendono dal browser. Nessun APK in questa versione. Per aggiornamenti incrementare CACHE in sw.js.
+
+## Verifiche svolte
+Sintassi JavaScript e integrità dei riferimenti al manifest/cache controllate. Il test Chromium in ambiente di sviluppo non ha potuto navigare verso localhost (ERR_BLOCKED_BY_ADMINISTRATOR). Nessun test su telefoni fisici eseguito.
+
+## V0.3
+Sezioni separate vaccinazioni e antiparassitari; modifica, rinnovo, lotto, veterinario, categoria e riepilogo scadenze. Le registrazioni precedenti restano compatibili. Le scadenze sono visibili in app, senza notifiche a app chiusa. Aggiornare sullo stesso dominio e chiudere tutte le finestre della PWA per attivare il nuovo service worker.
+
+## V0.4 — Agenda e backup completo
+L’agenda del cane selezionato mostra appuntamenti e richiami non rinnovati in ordine di data, senza duplicare i dati. Il rinnovo si registra dalla stessa agenda. I richiami sono visibili solo nell’app.
+Altro > Backup completo: Salva backup scarica un JSON completo; Condividi / invia via email usa il menu di condivisione nativo quando supportato, altrimenti scarica il file da allegare manualmente. Nessun invio automatico. Il file include le fotografie e tutti i cani. Il formato è versionato e l’importazione accetta anche i vecchi JSON. Il ripristino sostituisce i dati dopo conferma; esportare prima i dati correnti. Il file non è cifrato. Per aggiornare, mantenere lo stesso URL e chiudere tutte le finestre della PWA.
+
+## V0.5
+- Storico del peso per cane, grafico temporale, modifica/eliminazione, note e aggiornamento del peso del profilo. Il peso V0.4 senza data resta visibile senza inventare una pesata.
+- Libretto: PDF A4 generato localmente senza rete, con anagrafica, pesate, prevenzione, appuntamenti, diario e fotografie. Salvataggio e condivisione tramite menu nativo quando disponibile (altrimenti download).
+- Backup JSON include automaticamente le pesate; i backup precedenti restano importabili. Il PDF è una copia leggibile, non un backup ripristinabile.
+- Aggiornare sullo stesso indirizzo HTTPS; chiudere tutte le finestre dell'app e riaprire per attivare il nuovo service worker. Esportare un backup prima di aggiornare.
