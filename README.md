@@ -1,4 +1,4 @@
-# ZampaBook V0.2 — beta per telefoni
+# ZampaBook V0.5 — beta per telefoni
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
