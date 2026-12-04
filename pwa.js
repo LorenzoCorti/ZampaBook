@@ -1,3 +1,4 @@
+/* Copyright © 2026 — ZampaBook. All rights reserved. See LICENSE. */
 'use strict';
 let installPrompt=null, offlineReady=false;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

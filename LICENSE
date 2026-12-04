@@ -1,0 +1,72 @@
+ZampaBook Proprietary Personal Use License — version 1.0
+Copyright © 2026. All rights reserved.
+
+1. Scope and rights holder
+This license applies to the original ZampaBook software, source code, documentation,
+name, logo and visual assets, only to the extent protected by rights held by the
+legitimate rights holder(s). Third-party material and user data are excluded.
+The rights holder means the person(s) or entity legally entitled to grant these
+rights. No unverified personal name is asserted in this notice. See COPYRIGHT.md.
+
+2. Free personal use
+You may access, run and install the official application free of charge for your
+own personal, non-commercial purposes, online or offline, and make copies
+necessary for that use. You may inspect the publicly available source code and
+share links to the official application and repository. You may export, retain,
+transfer and share your own data and reports, including with your veterinarian.
+
+3. Reserved rights
+Except as expressly permitted by this license, applicable law or GitHub's terms
+as described below, you may not reproduce, redistribute, publish, host or deploy
+copies of the software or modified versions, commercially exploit the software,
+sell it, sublicense it, or use its protected original code or assets in another
+product without prior written permission from the relevant rights holder.
+You may not falsely claim authorship or remove applicable copyright notices from
+copies you are entitled to make. No permission is granted to use the ZampaBook
+name, logo or branding to identify another product or imply endorsement or
+origin falsely. Legitimate references and statutory exceptions remain permitted.
+
+4. GitHub public repository
+Public availability does not make ZampaBook open source. Nothing in this license
+restricts rights granted under applicable GitHub Terms of Service, including
+viewing, use, display and reproduction by forking within the Service as permitted
+by those terms and GitHub functionality. Those rights do not by themselves grant
+permission for independent redistribution or deployment outside their scope.
+GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+
+5. Third-party rights and mandatory law
+Third-party material remains governed by its own applicable terms. This license
+does not override those terms, mandatory consumer protections, statutory rights,
+or exceptions to copyright, including applicable software interoperability rights.
+No rights are claimed in material not legally owned by the rights holder.
+
+6. User data
+Users retain their rights in their own information, photographs, pet records,
+backups and exported reports, subject to the rights of others and applicable law.
+This license grants no ownership or independent exploitation rights in those data
+to the software rights holder. Users may access, correct, delete, export and share
+their records. The current application stores records locally in the browser;
+clearing site data may erase them. Users should maintain external backups.
+Hosting and any external sharing services have their own applicable terms.
+
+7. Veterinary disclaimer
+ZampaBook is a record-keeping tool, not a medical device or veterinary advice.
+It does not replace professional veterinary assessment, diagnosis, treatment or
+an official health record. Reminders are not clinical recommendations and may
+be incomplete or missed. Consult a veterinarian for health decisions.
+
+8. Warranty and liability
+To the extent permitted by applicable law, the software is provided as is and as
+available, without express or implied warranties, including fitness for a
+particular purpose, accuracy, availability or uninterrupted operation. To the
+extent permitted by law, the rights holder is not liable for loss of data or
+other loss arising from use or inability to use the software. Nothing excludes
+or limits liability for fraud, intentional misconduct, gross negligence, death
+or personal injury, or any liability or consumer right that cannot lawfully be
+excluded or limited. If a provision is unenforceable, the remaining provisions
+continue to apply to the extent permitted by law.
+
+9. Permissions
+For uses outside this license, request prior written permission through the
+official project repository from the relevant rights holder. No additional
+permission is implied by public access or by the absence of a technical barrier.

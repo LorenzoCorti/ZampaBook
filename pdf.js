@@ -1,3 +1,4 @@
+/* Copyright © 2026 — ZampaBook. All rights reserved. See LICENSE. */
 'use strict';
 // Generatore PDF locale: font standard PDF, immagini JPEG e paginazione A4.
 function pdfText(s){return Array.from(String(s??''),c=>{const n=c.charCodeAt(0),map={'€':128,'’':146,'‘':145,'“':147,'”':148,'–':150,'—':151,'…':133};return map[c]??(n>=32&&n<=255?n:63)}).map(n=>'\\'+n.toString(8).padStart(3,'0')).join('')}

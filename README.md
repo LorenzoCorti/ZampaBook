@@ -1,4 +1,4 @@
-# ZampaBook V0.7 — libretto sanitario per pet
+# ZampaBook V0.8 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -48,3 +48,13 @@ Altro > Backup completo: Salva backup scarica un JSON completo; Condividi / invi
 ## V0.7 — Primo avvio senza demo
 - Rimosso il pulsante demo e la creazione del profilo dimostrativo. Il primo avvio propone solo Aggiungi pet. I profili già salvati non vengono eliminati.
 - Cache PWA aggiornata; database e formato backup invariati.
+
+## V0.8 — Licenza e informazioni
+- Licenza proprietaria gratuita per uso personale non commerciale; non open source.
+- [LICENSE](LICENSE) (inglese), [COPYRIGHT.md](COPYRIGHT.md) e inventario risorse. Fork consentiti nei limiti delle condizioni GitHub.
+- Altro > Informazioni su ZampaBook > Condizioni di licenza: testo integrale disponibile offline.
+- Il titolare non è nominato perché non verificato nei sorgenti; confermare il nominativo e i diritti sulle icone prima della pubblicazione definitiva. Bozza da verificare legalmente.
+- Database, backup e funzionalità sanitarie invariati.
+
+## Licenza
+Copyright © 2026 — ZampaBook. Tutti i diritti riservati. Uso personale non commerciale gratuito. La pubblicazione dei sorgenti non concede una licenza open source. Ridistribuzione, pubblicazione di copie o modifiche e sfruttamento commerciale richiedono autorizzazione, salvo i diritti inderogabili e quelli previsti dalle condizioni GitHub. I dati degli utenti sono esclusi dalla licenza. Vedere [LICENSE](LICENSE) e [COPYRIGHT.md](COPYRIGHT.md).

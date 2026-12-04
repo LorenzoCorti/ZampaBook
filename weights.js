@@ -1,3 +1,4 @@
+/* Copyright © 2026 — ZampaBook. All rights reserved. See LICENSE. */
 'use strict';
 function validWeightDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s}
 function orderedWeights(d){return (d.weights||[]).slice().sort((a,b)=>a.day.localeCompare(b.day))}
