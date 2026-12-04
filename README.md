@@ -1,4 +1,4 @@
-# ZampaBook V0.9 — libretto sanitario per pet
+# ZampaBook V0.10.1 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -65,3 +65,6 @@ Copyright © 2026 — ZampaBook. Tutti i diritti riservati. Uso personale non co
 - Salvare le modifiche in corso prima di ricaricare. Nessuna cancellazione di IndexedDB; il backup resta consigliato. La V0.8 non contiene il nuovo avviso: per il primo passaggio chiudere tutte le finestre e riaprire online sullo stesso URL.
 - Per le prossime release aggiornare VERSION e CACHE in sw.js, ZB_VERSION in pwa.js, le versioni visibili in app.js/index.html e l’elenco FILES se necessario. Pubblicare tutti i file insieme.
 - Collaudo: con V0.9 aperta pubblicare una release successiva di prova, verificare avviso, rinvio, attivazione, conservazione del pet e riapertura offline. Ripetere su iPhone e Android.
+
+## V0.10.1 — Backup intelligente
+Metadati separati nello stesso store IndexedDB, aggiornati atomicamente con il libretto. Conteggio dei salvataggi che modificano i pet (non della selezione del pet). Registrazione automatica dopo avvio del download o completamento della condivisione; non certifica la presenza del file. Una condivisione annullata non aggiorna i metadati. Promemoria Home per backup mancante o modificato, intervallo 1/7/15/30 giorni o disattivato. Backup JSON V1 invariato. Nessun backup automatico né notifica a app chiusa. Verificare su telefono download, condivisione annullata e ripristino.
