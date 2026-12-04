@@ -93,3 +93,6 @@ Incremento di versione per verificare il passaggio da 0.14 senza modificare data
 ## V0.16 — Sorgenti unificati
 
 PWA e APK sono generati dagli stessi sorgenti sul branch `main`. Versione comune in `android-version.json`, build web in `dist/pwa`, build Capacitor in `www`. La pubblicazione Android resta esplicita, mentre GitHub Pages usa un workflow dedicato. Per la migrazione e i rilasci vedere [ANDROID.md](ANDROID.md).
+
+### V0.17 — Notifiche sanitarie Android
+Le notifiche locali sono facoltative: Altro → Notifiche sanitarie. La PWA conserva i promemoria interni già esistenti, senza Web Push. Consultare ANDROID.md per limiti e collaudo.

@@ -31,3 +31,5 @@
 #check-update[hidden]{display:none}
 
 #update-info { white-space: pre-line; overflow-wrap: anywhere; }
+
+#notificationform input[type="checkbox"]{width:auto;margin:0 .5rem 0 0;accent-color:#345e50}#notificationform label{display:block;margin:.65rem 0}

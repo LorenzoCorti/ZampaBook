@@ -1,6 +1,5 @@
-## ZampaBook 0.16
-
-- Unificati i sorgenti PWA e Android.
-- Centralizzata la versione e separati i processi di pubblicazione.
-- Isolate le cache PWA per build.
-- Database, formato backup e aggiornamenti APK invariati.
+## ZampaBook Android 0.17
+- Promemoria locali facoltativi per vaccinazioni e antiparassitari.
+- Anticipo e orario configurabili, notifica di prova e apertura della sezione sanitaria.
+- Riprogrammazione dopo modifiche, eliminazioni e importazione backup.
+- Nessun server; orari indicativi soggetti alle impostazioni Android.

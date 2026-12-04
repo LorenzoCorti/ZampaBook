@@ -29,3 +29,6 @@ Il plugin nativo legge la versione dal package, l'app controlla le release pubbl
 ## Test
 
 `npm test` verifica la selezione delle release e la generazione delle due build. La compilazione Java/Gradle, la pubblicazione GitHub Pages e la conservazione dei dati vanno verificate su GitHub e su dispositivi reali prima di distribuire la release.
+
+## Notifiche locali (0.17)
+Da Altro → Notifiche sanitarie, abilitare e salvare per chiedere il consenso Android. Configurare categorie, anticipo e orario indicativo. Le preferenze sono locali al dispositivo, non incluse nel backup JSON. I promemoria futuri vengono riconciliati dopo ogni salvataggio riuscito, importazione e ritorno in primo piano. Nessun server, nessuna sveglia esatta richiesta; Android può ritardare la consegna, bloccarla dopo arresto forzato o per impostazioni energetiche. Verificare anche dopo riavvio e aggiornamento APK. La PWA non programma notifiche di sistema. Non usare come unico promemoria per terapie critiche.
