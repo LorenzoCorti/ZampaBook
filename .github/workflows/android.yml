@@ -1,0 +1,114 @@
+name: ZampaBook Android APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Pubblica una nuova release Android pubblica'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  android:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      code: ${{ steps.version.outputs.code }}
+      name: ${{ steps.version.outputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Read version
+        id: version
+        run: |
+          node -e 'const v=require("./android-version.json"); if(!Number.isInteger(v.versionCode)||v.versionCode<1||v.versionCode>2100000000||!/^\d+\.\d+(\.\d+)?$/.test(v.versionName))throw Error("Invalid version"); console.log("code="+v.versionCode+"\nname="+v.versionName)' >> "$GITHUB_OUTPUT"
+      - name: Install Android SDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Test update selection
+        run: npm test
+      - name: Prepare Android
+        run: npm run android:prepare
+      - name: Build release APK
+        working-directory: android
+        run: bash gradlew assembleRelease --no-daemon
+      - name: Align and sign APK
+        env:
+          ZB_KEYSTORE_BASE64: ${{ secrets.ZB_KEYSTORE_BASE64 }}
+          ZB_KEYSTORE_PASSWORD: ${{ secrets.ZB_KEYSTORE_PASSWORD }}
+          ZB_KEY_ALIAS: ${{ secrets.ZB_KEY_ALIAS }}
+          CODE: ${{ steps.version.outputs.code }}
+        run: |
+          set -euo pipefail
+          : "${ZB_KEYSTORE_BASE64:?Missing keystore secret}"
+          : "${ZB_KEYSTORE_PASSWORD:?Missing password secret}"
+          : "${ZB_KEY_ALIAS:?Missing alias secret}"
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          KEYSTORE="$RUNNER_TEMP/ZampaBook-release.p12"
+          umask 077
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$ZB_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          mkdir -p dist
+          "$BUILD_TOOLS/zipalign" -P 16 -f -v 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/app-release-aligned.apk"
+          "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-type PKCS12 --ks-key-alias "$ZB_KEY_ALIAS" --ks-pass env:ZB_KEYSTORE_PASSWORD --key-pass env:ZB_KEYSTORE_PASSWORD --out "dist/ZampaBook-android-$CODE.apk" "$RUNNER_TEMP/app-release-aligned.apk"
+      - name: Verify APK signature, alignment and version
+        env:
+          CODE: ${{ steps.version.outputs.code }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "dist/ZampaBook-android-$CODE.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "dist/ZampaBook-android-$CODE.apk"
+          BADGING=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "dist/ZampaBook-android-$CODE.apk")
+          PACKAGE_LINE=$(printf '%s\n' "$BADGING" | sed -n '1p')
+          [[ "$PACKAGE_LINE" == *"name='com.zampabook.app'"* ]]
+          [[ "$PACKAGE_LINE" == *"versionCode='$CODE'"* ]]
+          [[ "$PACKAGE_LINE" == *"versionName='$VERSION'"* ]]
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ZampaBook-Android-${{ steps.version.outputs.name }}-Release
+          path: dist/*.apk
+          if-no-files-found: error
+  publish:
+    needs: android
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: zampabook-android-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          name: ZampaBook-Android-${{ needs.android.outputs.name }}-Release
+          path: dist
+      - name: Publish new Android release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ needs.android.outputs.code }}
+          VERSION: ${{ needs.android.outputs.name }}
+        run: |
+          set -euo pipefail
+          TAG="android-v$CODE"
+          # Never replace an already published version; reject older version codes.
+          TAGS=$(gh api --paginate 'repos/${{ github.repository }}/tags?per_page=100' --jq '.[].name')
+          while IFS= read -r existing; do
+            if [[ "$existing" =~ ^android-v([1-9][0-9]*)$ ]] && (( 10#${BASH_REMATCH[1]} >= CODE )); then
+              echo "::error::Increment versionCode before publishing ($existing already exists)"
+              exit 1
+            fi
+          done <<< "$TAGS"
+          gh release create "$TAG" "dist/ZampaBook-android-$CODE.apk" --target "$GITHUB_SHA" --title "ZampaBook Android $VERSION" --notes-file ANDROID-CHANGELOG.md --latest=false
