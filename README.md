@@ -1,4 +1,4 @@
-# ZampaBook V0.8 — libretto sanitario per pet
+# ZampaBook V0.9 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -58,3 +58,10 @@ Altro > Backup completo: Salva backup scarica un JSON completo; Condividi / invi
 
 ## Licenza
 Copyright © 2026 — ZampaBook. Tutti i diritti riservati. Uso personale non commerciale gratuito. La pubblicazione dei sorgenti non concede una licenza open source. Ridistribuzione, pubblicazione di copie o modifiche e sfruttamento commerciale richiedono autorizzazione, salvo i diritti inderogabili e quelli previsti dalle condizioni GitHub. I dati degli utenti sono esclusi dalla licenza. Vedere [LICENSE](LICENSE) e [COPYRIGHT.md](COPYRIGHT.md).
+
+## V0.9 — Aggiornamenti PWA
+- Controllo all’avvio, al ritorno in primo piano, al ritorno online e ogni cinque minuti mentre la pagina è visibile. Pulsante Verifica aggiornamenti.
+- Il nuovo service worker scarica tutti gli asset prima di essere proposto; Aggiorna ora attiva il worker e ricarica la pagina dopo conferma. Più tardi rinvia l’avviso nella sessione. Se tutte le finestre vengono chiuse, il browser può attivare automaticamente il worker in attesa.
+- Salvare le modifiche in corso prima di ricaricare. Nessuna cancellazione di IndexedDB; il backup resta consigliato. La V0.8 non contiene il nuovo avviso: per il primo passaggio chiudere tutte le finestre e riaprire online sullo stesso URL.
+- Per le prossime release aggiornare VERSION e CACHE in sw.js, ZB_VERSION in pwa.js, le versioni visibili in app.js/index.html e l’elenco FILES se necessario. Pubblicare tutti i file insieme.
+- Collaudo: con V0.9 aperta pubblicare una release successiva di prova, verificare avviso, rinvio, attivazione, conservazione del pet e riapertura offline. Ripetere su iPhone e Android.

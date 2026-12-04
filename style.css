@@ -7,3 +7,5 @@
 .weight-chart{width:100%;height:auto;max-height:260px;display:block}
 
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.55}
+
+.update-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.update-controls button{font-size:13px;background:#e5ece5;color:#345e50;padding:8px 12px}#update-box{background:#f5f3eb;color:#345e50;border-radius:12px;padding:12px;margin-top:8px}#update-box[hidden],#later-update[hidden]{display:none}#update-box p{margin:8px 0;font-size:14px}button:disabled{opacity:.6;cursor:default}
