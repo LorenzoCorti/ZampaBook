@@ -38,17 +38,53 @@ jobs:
       - name: Prepare Android
         run: npm run android:prepare
 
-      - name: Build debug APK
+      - name: Build release APK
         working-directory: android
-        run: bash gradlew assembleDebug --no-daemon
+        run: bash gradlew assembleRelease --no-daemon
 
-      - name: Collect APK
+      - name: Align and sign APK
+        env:
+          ZB_KEYSTORE_BASE64: ${{ secrets.ZB_KEYSTORE_BASE64 }}
+          ZB_KEYSTORE_PASSWORD: ${{ secrets.ZB_KEYSTORE_PASSWORD }}
+          ZB_KEY_ALIAS: ${{ secrets.ZB_KEY_ALIAS }}
         run: |
-          mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/ZampaBook-0.13-debug.apk
+          set -euo pipefail
 
-      - uses: actions/upload-artifact@v4
+          : "${ZB_KEYSTORE_BASE64:?Missing keystore secret}"
+          : "${ZB_KEYSTORE_PASSWORD:?Missing password secret}"
+          : "${ZB_KEY_ALIAS:?Missing alias secret}"
+
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          KEYSTORE="$RUNNER_TEMP/ZampaBook-release.p12"
+
+          umask 077
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$ZB_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+
+          mkdir -p dist
+
+          "$BUILD_TOOLS/zipalign" -P 16 -f -v 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            "$RUNNER_TEMP/app-release-aligned.apk"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-type PKCS12 \
+            --ks-key-alias "$ZB_KEY_ALIAS" \
+            --ks-pass env:ZB_KEYSTORE_PASSWORD \
+            --key-pass env:ZB_KEYSTORE_PASSWORD \
+            --out dist/ZampaBook-0.13-release.apk \
+            "$RUNNER_TEMP/app-release-aligned.apk"
+
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" \
+            verify --verbose --print-certs \
+            dist/ZampaBook-0.13-release.apk
+
+      - uses: actions/upload-artifact@v6
         with:
-          name: ZampaBook-Android-0.13
-          path: dist/
+          name: ZampaBook-Android-0.13-Release
+          path: dist/*.apk
           if-no-files-found: error
