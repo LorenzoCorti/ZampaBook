@@ -1,4 +1,4 @@
-# ZampaBook V0.12 — libretto sanitario per pet
+# ZampaBook V0.13 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -22,7 +22,7 @@ Nella cartella ZampaBook esegui `python -m http.server 8000`; visita http://loca
 - Verifica aggiornamento dalla V0.1 sullo stesso dominio dopo chiusura di tutte le finestre dell'app.
 
 ## Limitazioni
-Promemoria visibili nell'app, non notifiche programmate a app chiusa. I richiami sono date inserite dall'utente, non indicazioni mediche automatiche; le registrazioni storiche con richiami scaduti possono richiedere verifica manuale. Nessuna sincronizzazione. Backup JSON non cifrati; la cancellazione dei dati del browser o la rimozione dell'app può eliminare il database. Le foto HEIC dipendono dal browser. Nessun APK in questa versione. Per aggiornamenti incrementare CACHE in sw.js.
+Promemoria visibili nell'app, non notifiche programmate a app chiusa. I richiami sono date inserite dall'utente, non indicazioni mediche automatiche; le registrazioni storiche con richiami scaduti possono richiedere verifica manuale. Nessuna sincronizzazione. Backup JSON non cifrati; la cancellazione dei dati del browser o la rimozione dell'app può eliminare il database. Le foto HEIC dipendono dal browser. APK Android di test generabile tramite GitHub Actions; vedere ANDROID.md. Per aggiornamenti incrementare CACHE in sw.js.
 
 ## Verifiche svolte
 Sintassi JavaScript e integrità dei riferimenti al manifest/cache controllate. Il test Chromium in ambiente di sviluppo non ha potuto navigare verso localhost (ERR_BLOCKED_BY_ADMINISTRATOR). Nessun test su telefoni fisici eseguito.
@@ -77,3 +77,7 @@ Il tema segue automaticamente le impostazioni del dispositivo, anche quando camb
 - Altro > Protezione dei dati mostra lo stato, la modalità standalone e le stime di utilizzo/quota residua dell’origine (non della memoria fisica del telefono).
 - Nessuna modifica allo schema IndexedDB, ai backup o ai dati. La persistenza non impedisce la cancellazione esplicita dei dati del sito; mantenere backup esterni.
 - Collaudo su telefono: aggiornare dalla V0.11.1, aprire Altro, verificare stato e stime; riaprire dall’icona e offline, controllare dati e backup. Non cancellare i dati del browser per aggiornare.
+
+## V0.13 — Prima integrazione Android
+
+La PWA non cambia indirizzo. Capacitor incorpora i sorgenti locali in un APK; IndexedDB è separato dal browser. Il bridge Android gestisce salvataggio e condivisione JSON/PDF. Vedere [ANDROID.md](ANDROID.md) per compilazione, firma, distribuzione e limiti.

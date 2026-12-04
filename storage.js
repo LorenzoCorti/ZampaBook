@@ -18,6 +18,7 @@ const ZBStorage = (() => {
     return new Intl.NumberFormat('it-IT', {maximumFractionDigits: 1}).format(value / 1024 ** unit) + ' ' + units[unit];
   }
   function content() {
+    if(ZBNative.active())return `<p>Modalità: <strong>App Android</strong></p><p><small>Database IndexedDB nello spazio privato dell’app, separato da Chrome. La disinstallazione o la cancellazione dei dati dell’app può eliminarlo. Conserva un backup esterno.</small></p>`;
     const labels = {checking:'Verifica in corso…', granted:'Attiva', denied:'Non concessa', unsupported:'Non supportata', error:'Verifica non riuscita'};
     const messages = {
       checking:'Verifica della protezione locale in corso.',
@@ -58,6 +59,7 @@ const ZBStorage = (() => {
     }
   }
   function refresh(forceRequest = false, forceRefresh = false) {
+    if(ZBNative.active())return Promise.resolve();
     if (running) return running;
     if (!forceRequest && !forceRefresh && lastRefresh !== null && Date.now() - lastRefresh < refreshMs) return Promise.resolve();
     running = inspect(forceRequest).finally(() => {lastRefresh = Date.now(); running = null; paint();});
@@ -66,6 +68,7 @@ const ZBStorage = (() => {
   // Un primo tentativo durante l'avvio; se necessario riprova al primo gesto
   // dell'utente, poi al ritorno in primo piano (con intervallo anti-ripetizione).
   function start() {
+    if(ZBNative.active())return;
     refresh();
     function firstGesture() {
       if (running) return; // conserva il listener fino a quando il controllo termina

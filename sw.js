@@ -1,8 +1,8 @@
 /* Copyright © 2026 — ZampaBook. All rights reserved. See LICENSE. */
 'use strict';
-const VERSION='0.12';
-const CACHE='zampabook-v012';
-const FILES=['./index.html','./style.css','./theme.js','./app.js','./backup.js','./storage.js','./license.js','./weights.js','./pdf.js','./pwa.js','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png'];
+const VERSION='0.13';
+const CACHE='zampabook-v013';
+const FILES=['./index.html','./style.css','./theme.js','./app.js','./backup.js','./storage.js','./license.js','./weights.js','./pdf.js','./pwa.js','./native.js','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 // Scarica tutti i file prima di rendere disponibile l'aggiornamento.
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'}))))));
 self.addEventListener('message',e=>{
