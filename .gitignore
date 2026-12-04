@@ -1,0 +1,31 @@
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Build generate
+www/
+dist/
+android/
+
+# Chiavi private e certificati Android
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Variabili d'ambiente e credenziali
+.env
+.env.*
+!.env.example
+
+# File temporanei
+*.tmp
+*.log
+
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# Configurazioni IDE
+.idea/
+.vscode/
