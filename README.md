@@ -1,4 +1,4 @@
-# ZampaBook V0.10.1 — libretto sanitario per pet
+# ZampaBook V0.12 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -68,3 +68,12 @@ Copyright © 2026 — ZampaBook. Tutti i diritti riservati. Uso personale non co
 
 ## V0.10.1 — Backup intelligente
 Metadati separati nello stesso store IndexedDB, aggiornati atomicamente con il libretto. Conteggio dei salvataggi che modificano i pet (non della selezione del pet). Registrazione automatica dopo avvio del download o completamento della condivisione; non certifica la presenza del file. Una condivisione annullata non aggiorna i metadati. Promemoria Home per backup mancante o modificato, intervallo 1/7/15/30 giorni o disattivato. Backup JSON V1 invariato. Nessun backup automatico né notifica a app chiusa. Verificare su telefono download, condivisione annullata e ripristino.
+
+## V0.11.1 — Tema scuro
+Il tema segue automaticamente le impostazioni del dispositivo, anche quando cambiano durante l’utilizzo. Non è presente alcuna selezione manuale; eventuali preferenze precedenti sono ignorate. La modalità scura utilizza superfici antracite e grigio neutro. Il grafico del peso segue il tema; i PDF restano chiari. Il tema funziona offline dopo il completamento della cache. Collaudare su iPhone e Android anche il cambio tema di sistema.
+
+## V0.12 — Archiviazione persistente
+- Richiede automaticamente la persistenza dell’origine tramite Storage API, verifica l’esito reale e riprova al primo gesto dell’utente se necessario; ulteriori tentativi al ritorno in primo piano, al massimo ogni 24 ore nella stessa sessione, o dopo installazione.
+- Altro > Protezione dei dati mostra lo stato, la modalità standalone e le stime di utilizzo/quota residua dell’origine (non della memoria fisica del telefono).
+- Nessuna modifica allo schema IndexedDB, ai backup o ai dati. La persistenza non impedisce la cancellazione esplicita dei dati del sito; mantenere backup esterni.
+- Collaudo su telefono: aggiornare dalla V0.11.1, aprire Altro, verificare stato e stime; riaprire dall’icona e offline, controllare dati e backup. Non cancellare i dati del browser per aggiornare.

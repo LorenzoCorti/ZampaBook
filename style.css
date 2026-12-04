@@ -9,3 +9,21 @@
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.55}
 
 .update-controls{display:flex;align-items:center;justify-content:space-between;gap:8px}.update-controls button{font-size:13px;background:#e5ece5;color:#345e50;padding:8px 12px}#update-box{background:#f5f3eb;color:#345e50;border-radius:12px;padding:12px;margin-top:8px}#update-box[hidden],#later-update[hidden]{display:none}#update-box p{margin:8px 0;font-size:14px}button:disabled{opacity:.6;cursor:default}
+
+/* Tema scuro: palette antracite neutra, superfici e controlli nativi coerenti. */
+:root[data-theme="dark"]{color-scheme:dark;--chart-grid:#414348;--chart-text:#d7d9de;--chart-line:#b8c7dc;background:#121315;color:#eceef1}
+[data-theme="dark"] body{background:#121315;color:#eceef1}
+[data-theme="dark"] header{background:#18191b;color:#f3f4f6}
+[data-theme="dark"] .panel,[data-theme="dark"] .tiles button{background:#222428;border-color:#414348;color:#eceef1}
+[data-theme="dark"] .avatar,[data-theme="dark"] .notice{background:#303238;color:#eceef1}
+[data-theme="dark"] button{background:#454b55;color:#fff}
+[data-theme="dark"] button.alt,[data-theme="dark"] .pwa-line button,[data-theme="dark"] .update-controls button{background:#35383e;color:#eceef1}
+[data-theme="dark"] button.danger{background:#54322f;color:#ffcac2}
+[data-theme="dark"] input,[data-theme="dark"] textarea,[data-theme="dark"] select{background:#191b1e;color:#eceef1;border-color:#686d76}
+[data-theme="dark"] nav{background:#1b1d20;border-color:#414348}
+[data-theme="dark"] nav button{background:transparent;color:#d7d9de}
+[data-theme="dark"] nav button.active{background:#35383e;color:#fff}
+[data-theme="dark"] #update-box{background:#222428;color:#eceef1}
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] input:focus-visible,[data-theme="dark"] textarea:focus-visible,[data-theme="dark"] select:focus-visible{outline-color:#b8c7dc}
+
+[data-theme="dark"] .reminder{border-left-color:#a9b5c8}

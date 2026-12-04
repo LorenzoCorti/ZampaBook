@@ -9,7 +9,7 @@ window.addEventListener('online',updatePwa);window.addEventListener('offline',up
 window.addEventListener('DOMContentLoaded',()=>{updatePwa();document.querySelector('#install-app').addEventListener('click',async()=>{if(installPrompt){const p=installPrompt;installPrompt=null;await p.prompt();updatePwa()}else{alert('iPhone: apri in Safari, Condividi → Aggiungi alla schermata Home (attiva Apri come app web se presente). Android: apri in Chrome, menu → Installa app / Aggiungi alla schermata Home. Usa un indirizzo HTTPS.')}});if(isSecureContext&&'serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{setupUpdates(reg);return navigator.serviceWorker.ready}).then(()=>{offlineReady=true;updatePwa()}).catch(()=>{document.querySelector('#pwa-status').textContent='Offline non disponibile: riprova online.'});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!navigator.serviceWorker.controller)return;updatePwa()})}});
 
 // Aggiornamenti PWA: controllo automatico, attivazione su richiesta.
-const ZB_VERSION='0.10.1';
+const ZB_VERSION='0.12';
 function setupUpdates(reg){
   const box=document.querySelector('#update-box');
   const info=document.querySelector('#update-info');
