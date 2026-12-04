@@ -17,3 +17,7 @@ Nome, logo, grafica e codice originale sono riservati nella misura in cui sono t
 - Nessuna incompatibilità di licenza individuata nell'inventario statico; la provenienza del codice e delle immagini non è certificabile dal solo archivio. Eventuali risorse di terze parti restano soggette alle proprie condizioni.
 
 Il progetto è stato sviluppato con assistenza AI: l'assegnazione contrattuale dell'output non garantisce esclusività, originalità tutelabile o assenza di diritti altrui. Verificare contributi umani, eventuali materiali preesistenti e titolarità. La licenza personalizzata è una bozza da sottoporre a verifica legale.
+
+## Dipendenze Android V0.13
+
+Capacitor core, Android e CLI (8.0.0) sono dipendenze di terze parti distribuite con licenza MIT, non applicata al codice originale ZampaBook. Riferimento: https://github.com/ionic-team/capacitor/blob/main/LICENSE. Le dipendenze Android e npm transitive mantengono le proprie licenze; gli inventari sono generati dalla CI. Prima della distribuzione pubblica dell’APK occorre verificare e includere i testi e le attribuzioni richiesti, oltre a confermare i diritti sulle icone. La verifica completa delle dipendenze non è stata possibile senza installazione npm/Gradle.

@@ -1,0 +1,10 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {select}=require('../android-updates.js');
+const release=(code,extra={})=>({tag_name:`android-v${code}`,name:`Versione ${code}`,body:'Novità',assets:[{name:`ZampaBook-android-${code}.apk`,state:'uploaded',size:123,browser_download_url:`https://github.com/LorenzoCorti/ZampaBook/releases/download/android-v${code}/ZampaBook-android-${code}.apk`}],...extra});
+test('selects greatest numeric code, irrespective of release order',()=>assert.equal(select([release(20),release(100),release(21)],14).code,100));
+test('ignores current and older versions',()=>assert.equal(select([release(14),release(13)],14),null));
+test('ignores drafts, prereleases and PWA tags',()=>assert.equal(select([release(15,{draft:true}),release(16,{prerelease:true}),release(17,{tag_name:'v0.17'})],14),null));
+test('requires exact uploaded asset and trusted URL',()=>{for(const patch of [{assets:[]},{assets:[{...release(15).assets[0],browser_download_url:'https://example.org/a.apk'}]},{assets:[{...release(15).assets[0],size:0}]},{assets:[{...release(15).assets[0],state:'new'}]}]) assert.equal(select([release(15,patch)],14),null)});
+test('invalid response rejects rather than reporting up to date',()=>assert.throws(()=>select({},14)));
+test('ignores invalid Android version codes',()=>assert.equal(select([release(2100000001),release('015')],14),null));

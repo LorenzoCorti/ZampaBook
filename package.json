@@ -1,0 +1,21 @@
+{
+  "name": "zampabook",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:open": "cap open android",
+    "pwa:build": "node scripts/build-web.mjs pwa",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.0.0",
+    "@capacitor/android": "8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
