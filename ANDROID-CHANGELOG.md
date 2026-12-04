@@ -1,0 +1,4 @@
+- Controllo degli aggiornamenti Android all'avvio, al ritorno in primo piano e periodicamente mentre l'app è aperta.
+- Pulsante di verifica manuale e visualizzazione delle novità.
+- Download dell'APK firmato tramite il browser e installazione mediante Android.
+- Database locale e formato dei backup invariati.

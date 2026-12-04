@@ -29,3 +29,5 @@
 [data-theme="dark"] .reminder{border-left-color:#a9b5c8}
 
 #check-update[hidden]{display:none}
+
+#update-info { white-space: pre-line; overflow-wrap: anywhere; }

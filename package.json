@@ -1,5 +1,5 @@
 {
-  "name": "zampabook", "version": "0.13.0", "private": true,
+  "name": "zampabook", "version": "0.14.0", "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {"android:prepare":"node scripts/prepare-android.mjs", "android:open":"cap open android"},
   "dependencies": {"@capacitor/core":"8.0.0", "@capacitor/android":"8.0.0"},

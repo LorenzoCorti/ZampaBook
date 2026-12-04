@@ -1,4 +1,4 @@
-# ZampaBook V0.13 — libretto sanitario per pet
+# ZampaBook V0.14 — libretto sanitario per pet
 PWA italiana, senza backend, account o dipendenze esterne. Dati locali IndexedDB, foto JPEG ridimensionate. Non sostituisce il libretto ufficiale.
 
 ## Pubblicazione HTTPS (consigliata per il primo test)
@@ -81,3 +81,7 @@ Il tema segue automaticamente le impostazioni del dispositivo, anche quando camb
 ## V0.13 — Prima integrazione Android
 
 La PWA non cambia indirizzo. Capacitor incorpora i sorgenti locali in un APK; IndexedDB è separato dal browser. Il bridge Android gestisce salvataggio e condivisione JSON/PDF. Vedere [ANDROID.md](ANDROID.md) per compilazione, firma, distribuzione e limiti.
+
+## V0.14 — Aggiornamenti Android
+
+Sul branch `android-dev`, build Release con firma permanente e verifica APK. Controllo aggiornamenti da GitHub Releases e apertura del download nel browser. I dati locali restano nello stesso IndexedDB. Vedere `ANDROID.md` per pubblicazione, convenzione tag e collaudo. Il branch `main` non deve essere modificato per questo rilascio.
