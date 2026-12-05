@@ -23,7 +23,7 @@ public class ZampaFilesPlugin extends Plugin {
         String name = call.getString("name", "");
         String mime = call.getString("mime", "");
         if (name.isEmpty() || name.contains("/") || name.contains("\\") || name.equals(".") || name.equals("..") ||
-            !(mime.equals("application/json") || mime.equals("application/pdf")) || call.getString("data") == null) {
+            !(mime.equals("application/json") || mime.equals("application/pdf") || mime.equals("text/calendar")) || call.getString("data") == null) {
             call.reject("File non valido"); return false;
         }
         return true;

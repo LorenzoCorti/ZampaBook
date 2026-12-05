@@ -14,7 +14,7 @@ test('common builds preserve version and isolate service worker',async()=>{
     assert.equal(vm.runInContext('ZB_RELEASE.versionCode',context),v.versionCode);
     assert.equal(vm.runInContext('ZB_RELEASE.versionName',context),v.versionName);
     assert.match(read(result.dest,'index.html'),/version\.js/);
-    for(const f of ['app.js','backup.js','storage.js','pdf.js','native.js','android-updates.js'])assert.equal(read(result.dest,f),read(root,f));
+    for(const f of ['app.js','backup.js','storage.js','pdf.js','native.js','android-updates.js','notifications.js','agenda.js'])assert.equal(read(result.dest,f),read(root,f));
   }
   assert.ok(!fs.existsSync(path.join(a.dest,'sw.js')));
   const sw=read(p.dest,'sw.js');

@@ -96,3 +96,6 @@ PWA e APK sono generati dagli stessi sorgenti sul branch `main`. Versione comune
 
 ### V0.17 — Notifiche sanitarie Android
 Le notifiche locali sono facoltative: Altro → Notifiche sanitarie. La PWA conserva i promemoria interni già esistenti, senza Web Push. Consultare ANDROID.md per limiti e collaudo.
+
+### V0.18 — Agenda globale
+L'Agenda mantiene gli appuntamenti personalizzati esistenti e aggrega i richiami sanitari di tutti i pet senza copie nel database. È possibile filtrare per pet, tipo e stato, navigare il calendario mensile e scegliere il pet quando si crea un appuntamento. Le scadenze sanitarie si modificano tramite la registrazione originale. L'esportazione ICS è per singolo evento e non sincronizza modifiche successive. Su Android i promemoria appuntamenti seguono gli anticipi configurati e l'orario dell'appuntamento, se presente; la consegna può essere ritardata dal sistema. Le notifiche web push non sono incluse.

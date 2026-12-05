@@ -15,6 +15,7 @@ copyFileSync('native/ZampaUpdatesPlugin.java',`${java}/ZampaUpdatesPlugin.java`)
 writeFileSync(`${java}/MainActivity.java`, `package com.zampabook.app;\nimport android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;\npublic class MainActivity extends BridgeActivity {\n @Override public void onCreate(Bundle savedInstanceState) { registerPlugin(ZampaFilesPlugin.class); registerPlugin(ZampaUpdatesPlugin.class); super.onCreate(savedInstanceState); }\n}\n`);
 const manifest='android/app/src/main/AndroidManifest.xml';
 let xml=readFileSync(manifest,'utf8').replace(/android:icon="[^"]+"/,'android:icon="@drawable/zampabook_icon"').replace(/android:roundIcon="[^"]+"/,'android:roundIcon="@drawable/zampabook_icon"');
+if(!xml.includes('android.permission.POST_NOTIFICATIONS'))xml=xml.replace('</manifest>','    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>');
 writeFileSync(manifest,xml);
 mkdirSync('android/app/src/main/res/drawable',{recursive:true});copyFileSync('icon-512.png','android/app/src/main/res/drawable/zampabook_icon.png');
 // Il FileProvider è quello standard di Capacitor; condividiamo solo la cartella dedicata.

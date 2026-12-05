@@ -1,5 +1,6 @@
-## ZampaBook Android 0.17
-- Promemoria locali facoltativi per vaccinazioni e antiparassitari.
-- Anticipo e orario configurabili, notifica di prova e apertura della sezione sanitaria.
-- Riprogrammazione dopo modifiche, eliminazioni e importazione backup.
-- Nessun server; orari indicativi soggetti alle impostazioni Android.
+## ZampaBook 0.18
+- Agenda globale per tutti i pet, con filtri per animale, tipologia e stato.
+- Vista mensile e vista elenco, con gestione degli appuntamenti esistenti.
+- Promemoria Android anche per gli appuntamenti personalizzati non completati.
+- Esportazione del singolo evento in formato ICS per calendari esterni.
+- Database, formato backup e firma Android invariati.

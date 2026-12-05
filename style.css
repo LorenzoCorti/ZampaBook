@@ -33,3 +33,6 @@
 #update-info { white-space: pre-line; overflow-wrap: anywhere; }
 
 #notificationform input[type="checkbox"]{width:auto;margin:0 .5rem 0 0;accent-color:#345e50}#notificationform label{display:block;margin:.65rem 0}
+
+/* Agenda globale, compatibile con il tema di sistema. */
+.agenda-month{display:flex;align-items:center;justify-content:space-between;gap:6px;text-transform:capitalize}.agenda-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.agenda-grid .agenda-day{margin:0;padding:5px 1px;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:14px}.agenda-day small{font-size:9px;white-space:nowrap}.agenda-day.today{outline:2px solid #8cae94;outline-offset:-2px}.agenda-day.selected{font-weight:bold}.agenda-late{border-left:4px solid #b65b48}.agenda-controls select{margin-bottom:3px}

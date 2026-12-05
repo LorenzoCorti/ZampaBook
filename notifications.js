@@ -2,22 +2,22 @@
 'use strict';
 const ZBNotifications = (() => {
   const KEY='zampabook.notifications.v1', CHANNEL='health-reminders', TEST=2147483647;
-  const defaults={enabled:false,vaccines:true,parasites:true,days:[7,1,0],time:'09:00'};
-  function normalize(p={}) {return {enabled:p.enabled===true,vaccines:p.vaccines!==false,parasites:p.parasites!==false,days:Array.isArray(p.days)?[30,7,1,0].filter(x=>p.days.includes(x)):[...defaults.days],time:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.time)?p.time:defaults.time};}
+  const defaults={enabled:false,vaccines:true,parasites:true,appointments:true,days:[7,1,0],time:'09:00'};
+  function normalize(p={}) {return {enabled:p.enabled===true,vaccines:p.vaccines!==false,parasites:p.parasites!==false,appointments:p.appointments!==false,days:Array.isArray(p.days)?[30,7,1,0].filter(x=>p.days.includes(x)):[...defaults.days],time:/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(p.time)?p.time:defaults.time};}
   function prefs(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||'{}')||{})}catch{return normalize()}}
   function store(p){localStorage.setItem(KEY,JSON.stringify(normalize(p)));}
   function idFor(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0)%2147483645+1;}
   function plan(dogs,p,now,pending){
     p=normalize(p);if(!p.enabled)return [];
     const result=[],used=new Set();
-    for(const d of [...dogs].sort((a,b)=>a.id.localeCompare(b.id)))for(const x of [...pending(d)].sort((a,b)=>a.id.localeCompare(b.id))){
-      if(x.kind==='Vaccinazione'?!p.vaccines:x.kind==='Antiparassitario'?!p.parasites:true)continue;
+    for(const d of [...dogs].sort((a,b)=>a.id.localeCompare(b.id)))for(const x of [...pending(d),...(d.events||[]).filter(x=>!x.done).map(x=>({...x,kind:"Appuntamento",next:x.day}))].sort((a,b)=>a.id.localeCompare(b.id))){
+      if(x.kind==='Vaccinazione'?!p.vaccines:x.kind==='Antiparassitario'?!p.parasites:x.kind==='Appuntamento'?!p.appointments:true)continue;
       if(!/^\d{4}-\d{2}-\d{2}$/.test(x.next))continue;
-      const due=new Date(x.next+'T'+p.time+':00');if(!Number.isFinite(+due))continue;
+      const due=new Date(x.next+'T'+(x.kind==='Appuntamento'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x.time||'')?x.time:p.time)+':00');if(!Number.isFinite(+due))continue;
       const [y,m,day]=x.next.split('-').map(Number);if(due.getFullYear()!==y||due.getMonth()!==m-1||due.getDate()!==day)continue;
       for(const days of p.days){const at=new Date(due);at.setDate(at.getDate()-days);if(at<=now)continue;
-        const title=x.kind+' · '+d.name,body=x.title+(days===0?' — richiamo previsto oggi.':` — richiamo previsto tra ${days} ${days===1?'giorno':'giorni'}.`);
-        const extra={petId:d.id,kind:x.kind,healthId:x.id};let id=idFor(JSON.stringify([extra,title,body,at.toISOString()]));while(used.has(id))id=id===2147483645?1:id+1;used.add(id);
+        const title=x.kind+' · '+d.name,subject=x.kind==='Appuntamento'?'appuntamento':'richiamo',body=x.title+(days===0?` — ${subject} previsto oggi.`:` — ${subject} previsto tra ${days} ${days===1?'giorno':'giorni'}.`);
+        const extra={petId:d.id,kind:x.kind,...(x.kind==='Appuntamento'?{eventId:x.id}:{healthId:x.id})};let id=idFor(JSON.stringify([extra,title,body,at.toISOString()]));while(used.has(id))id=id===2147483645?1:id+1;used.add(id);
         result.push({id,title,body,channelId:CHANNEL,schedule:{at:at.toISOString(),allowWhileIdle:true},isExactNotification:false,extra});
       }
     }
@@ -28,7 +28,7 @@ const ZBNotifications = (() => {
   let queue=Promise.resolve(),status='Non ancora verificate.';
   const serial=fn=>{const task=queue.then(fn);queue=task.catch(()=>{});return task;};
   async function permission(request=false){const n=plugin();let r=await n.checkPermissions();if(request&&r.display!=='granted')r=await n.requestPermissions();return r.display==='granted';}
-  async function channel(n){await n.createChannel({id:CHANNEL,name:'Promemoria sanitari',description:'Vaccinazioni e antiparassitari',importance:4,visibility:0});}
+  async function channel(n){await n.createChannel({id:CHANNEL,name:'Promemoria sanitari',description:'Vaccinazioni, antiparassitari e appuntamenti',importance:4,visibility:0});}
   function sync(dogs,pending){if(!active())return Promise.resolve();return serial(async()=>{
     const n=plugin(),p=prefs(),allowed=await permission();const desired=allowed?plan(dogs,p,new Date(),pending):[];
     const current=(await n.getPending()).notifications||[],ids=new Set(desired.map(x=>x.id));
