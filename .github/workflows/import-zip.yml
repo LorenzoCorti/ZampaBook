@@ -2,11 +2,6 @@ name: Import ZIP
 
 on:
   workflow_dispatch:
-    inputs:
-      zip_name:
-        description: "Nome del file ZIP"
-        required: true
-        default: "update.zip"
 
 permissions:
   contents: write
@@ -20,24 +15,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract ZIP
-        env:
-          ZIP_NAME: ${{ inputs.zip_name }}
         run: |
           python3 - <<'PY'
           import zipfile
-          import os
           import shutil
           import stat
           from pathlib import Path
 
-          name = os.environ["ZIP_NAME"]
-          if Path(name).name != name or not name.endswith(".zip"):
-              raise ValueError("Nome ZIP non valido")
+          archives = list(Path("import").glob("*.zip"))
 
-          archive = Path("import") / name
+          if len(archives) == 0:
+              raise RuntimeError("Nessun file ZIP trovato")
 
-          if not archive.is_file():
-              raise FileNotFoundError(archive)
+          if len(archives) > 1:
+              raise RuntimeError("Presenti troppi file ZIP")
+
+          archive = archives[0]
+          print("Archivio selezionato:", archive)
 
           with zipfile.ZipFile(archive) as z:
               for item in z.infolist():
