@@ -1,0 +1,88 @@
+name: Import ZIP
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_name:
+        description: "Nome del file ZIP"
+        required: true
+        default: "update.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        env:
+          ZIP_NAME: ${{ inputs.zip_name }}
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          import os
+          import shutil
+          import stat
+          from pathlib import Path
+
+          name = os.environ["ZIP_NAME"]
+          if Path(name).name != name or not name.endswith(".zip"):
+              raise ValueError("Nome ZIP non valido")
+
+          archive = Path("import") / name
+
+          if not archive.is_file():
+              raise FileNotFoundError(archive)
+
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  path = Path(item.filename)
+
+                  if path.is_absolute() or ".." in path.parts:
+                      raise ValueError("Percorso non valido")
+
+                  if stat.S_ISLNK(item.external_attr >> 16):
+                      raise ValueError("Link simbolico non consentito")
+
+                  if ".git" in path.parts or "__MACOSX" in path.parts:
+                      continue
+
+                  if path.parts[:2] == (".github", "workflows"):
+                      continue
+
+                  if path.parts[:1] == ("import",):
+                      continue
+
+                  if path.name in (".DS_Store", ".env"):
+                      continue
+
+                  if item.is_dir():
+                      path.mkdir(parents=True, exist_ok=True)
+                  else:
+                      path.parent.mkdir(parents=True, exist_ok=True)
+                      with z.open(item) as src, path.open("wb") as dst:
+                          shutil.copyfileobj(src, dst)
+
+                  print("Importato:", path)
+
+          archive.unlink()
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica"
+          else
+            git diff --cached --stat
+            git commit -m "Importazione aggiornamento ZIP"
+            git push
+          fi
