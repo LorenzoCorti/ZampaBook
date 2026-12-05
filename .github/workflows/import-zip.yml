@@ -2,9 +2,23 @@ name: Import ZIP
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_pwa:
+        description: "Pubblica PWA"
+        type: boolean
+        default: true
+      build_android:
+        description: "Compila APK Android"
+        type: boolean
+        default: true
+      publish_android:
+        description: "Pubblica release Android"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   import:
@@ -80,3 +94,18 @@ jobs:
             git commit -m "Importazione aggiornamento ZIP"
             git push
           fi
+
+      - name: Publish PWA
+        if: inputs.publish_pwa && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pages.yml --ref main
+
+      - name: Build Android
+        if: (inputs.build_android || inputs.publish_android) && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ inputs.publish_android }}
+        run: |
+          gh workflow run android.yml --ref main -f publish="$PUBLISH"
