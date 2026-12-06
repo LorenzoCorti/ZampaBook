@@ -1,5 +1,14 @@
 [
   {
+    "versionCode": 23,
+    "versionName": "0.23",
+    "notes": [
+      "Nuova scheda personale del pet con dati anagrafici consultabili e microchip copiabile.",
+      "Collegamenti rapidi alle sezioni del pet e ai servizi di localizzazione configurati.",
+      "Su Android apertura diretta di Google Find Hub, Samsung Find e Tractive, con alternativa web."
+    ]
+  },
+  {
     "versionCode": 22,
     "versionName": "0.22",
     "notes": [

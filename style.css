@@ -77,3 +77,6 @@ nav .ui-icon{display:block;width:24px;height:24px;margin:0 auto 4px}
 [data-theme="dark"] .agenda-day.today{outline-color:var(--dark-accent)}
 [data-theme="dark"] button:focus-visible,[data-theme="dark"] input:focus-visible,[data-theme="dark"] textarea:focus-visible,[data-theme="dark"] select:focus-visible,[data-theme="dark"] .agenda-entry summary:focus-visible{outline-color:var(--dark-accent)}
 [data-theme="dark"] #notificationform input[type="checkbox"]{accent-color:var(--dark-accent)}
+
+/* V0.23: scheda pet e localizzazione */
+.profile-heading,.chip-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pet-details summary{cursor:pointer;font-weight:700}.pet-details dl{margin:12px 0}.pet-details dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid currentColor}.pet-details dt{opacity:.8}.pet-details dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}.chip-row strong{display:block;overflow-wrap:anywhere;user-select:text}.chip-row>div{min-width:0}.tracker-link{display:block;padding:12px;border:1px solid currentColor;border-radius:10px;text-align:center;color:inherit;margin:10px 0;font-weight:600}.tracker-link:focus-visible{outline:2px solid currentColor}[data-theme="dark"] .tracker-link,[data-theme="dark"] .chip-row .ui-icon{color:var(--dark-accent)}

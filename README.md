@@ -111,3 +111,7 @@ Icone SVG locali definite in `app.js`, con colore ereditato dal tema. Il logo or
 
 ## Interfaccia V0.22
 Nel solo tema scuro, il verde salvia (#91B5A1) evidenzia le icone funzionali, le azioni principali e le selezioni. Sfondi, riquadri, testi ordinari e colori di avviso restano neutri o invariati. Il tema chiaro e il logo non cambiano.
+
+## Scheda pet e localizzazione (V0.23)
+Da I miei pet o dalla Home, aprire Visualizza scheda per consultare i dati anagrafici e copiare il microchip. I collegamenti sanitari utilizzano il pet selezionato. L'agenda aperta dalla scheda filtra quel pet; dalla navigazione principale mostra tutti i pet.
+Localizzazione consente più servizi per pet, salvati nel backup esistente. Apple Dov’è usa il collegamento nativo iOS; Nell’APK Android Google Find Hub, Samsung Find e Tractive vengono avviati tramite il package nativo, con ripiego sui collegamenti HTTPS ufficiali; nella PWA rimangono i collegamenti web. I servizi incompatibili rimangono salvati ma non apribili sul dispositivo corrente. Gli URL personalizzati devono essere HTTPS. Non viene letta la posizione dei tracker. L'apertura effettiva va verificata sui dispositivi reali. La scheda di emergenza non è ancora implementata.

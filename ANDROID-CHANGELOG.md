@@ -1,3 +1,8 @@
+## ZampaBook 0.23
+- Nuova scheda personale del pet con dati anagrafici consultabili e microchip copiabile.
+- Collegamenti rapidi alle sezioni del pet e ai servizi di localizzazione configurati.
+- Su Android apertura diretta di Google Find Hub, Samsung Find e Tractive, con alternativa web.
+
 ## ZampaBook 0.22
 - Verde salvia per le icone e le azioni principali del tema scuro, mantenendo gli sfondi neutri.
 

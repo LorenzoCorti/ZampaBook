@@ -1,2 +1,2 @@
 /* Generated; do not edit. */
-const ZB_RELEASE = Object.freeze({"versionName":"0.22","versionCode":22,"build":"a2bdad615885cbc9f808"});
+const ZB_RELEASE = Object.freeze({"versionName":"0.23","versionCode":23,"build":"bc78b588bab62fd5b4c4"});

@@ -16,6 +16,15 @@ writeFileSync(`${java}/MainActivity.java`, `package com.zampabook.app;\nimport a
 const manifest='android/app/src/main/AndroidManifest.xml';
 let xml=readFileSync(manifest,'utf8').replace(/android:icon="[^"]+"/,'android:icon="@drawable/zampabook_icon"').replace(/android:roundIcon="[^"]+"/,'android:roundIcon="@drawable/zampabook_icon"');
 if(!xml.includes('android.permission.POST_NOTIFICATIONS'))xml=xml.replace('</manifest>','    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>');
+// Visibilità mirata delle sole app di localizzazione supportate (Android 11+).
+const trackerPackages=['com.google.android.apps.adm','com.samsung.android.app.find','com.tractive.android.gps'];
+const missingPackages=trackerPackages.filter(p=>!xml.includes(`android:name="${p}"`));
+if(missingPackages.length){
+  const entries=missingPackages.map(p=>`        <package android:name="${p}" />`).join('\n');
+  if(/<\/queries>/.test(xml))xml=xml.replace('</queries>',`${entries}\n    </queries>`);
+  else if(/<queries\s*\/>/.test(xml))xml=xml.replace(/<queries\s*\/>/,`<queries>\n${entries}\n    </queries>`);
+  else xml=xml.replace('</manifest>',`    <queries>\n${entries}\n    </queries>\n</manifest>`);
+}
 writeFileSync(manifest,xml);
 mkdirSync('android/app/src/main/res/drawable',{recursive:true});copyFileSync('icon-512.png','android/app/src/main/res/drawable/zampabook_icon.png');
 // Il FileProvider è quello standard di Capacitor; condividiamo solo la cartella dedicata.
