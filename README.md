@@ -99,3 +99,6 @@ Le notifiche locali sono facoltative: Altro → Notifiche sanitarie. La PWA cons
 
 ### V0.18 — Agenda globale
 L'Agenda mantiene gli appuntamenti personalizzati esistenti e aggrega i richiami sanitari di tutti i pet senza copie nel database. È possibile filtrare per pet, tipo e stato, navigare il calendario mensile e scegliere il pet quando si crea un appuntamento. Le scadenze sanitarie si modificano tramite la registrazione originale. L'esportazione ICS è per singolo evento e non sincronizza modifiche successive. Su Android i promemoria appuntamenti seguono gli anticipi configurati e l'orario dell'appuntamento, se presente; la consegna può essere ritardata dal sistema. Le notifiche web push non sono incluse.
+
+## Agenda V0.19
+L'accesso dalla barra di navigazione ripristina la vista mensile sul giorno corrente, senza filtri. I punti nel calendario rappresentano gli eventi disponibili; selezionando un giorno si vedono i dettagli. Il pulsante Filtri apre un pannello dal basso; il filtro per pet compare solo con più animali. La vista elenco mostra gli eventi del mese selezionato. Toccare una riga per espandere note e azioni. Gli appuntamenti e i richiami sanitari mantengono le regole originali; nessuna modifica al database o ai promemoria.
