@@ -1,3 +1,7 @@
+## ZampaBook 0.21
+- Nuove icone uniformi e leggibili in tema chiaro e scuro.
+- Nelle informazioni sull’app vengono mostrate solo le ultime novità.
+
 ## ZampaBook 0.20
 - Intestazione più compatta: più spazio per le schermate.
 - Versione, stato e verifica aggiornamenti nella sezione Informazioni su ZampaBook.

@@ -105,3 +105,6 @@ L'accesso dalla barra di navigazione ripristina la vista mensile sul giorno corr
 
 ### Note di versione
 Per ogni nuova versione aggiungere una voce a `changelog.json` con `versionCode`, `versionName` e `notes` (testi brevi per l'utente). Le note sono incluse nelle build e nella cache offline PWA; il service worker in attesa comunica le proprie note alla versione installata. Il workflow Android genera `ANDROID-CHANGELOG.md` da questo file al momento della pubblicazione. Per generarlo localmente: `node scripts/release-notes.mjs > ANDROID-CHANGELOG.md`. Le versioni PWA precedenti alla 0.20 non possono mostrare le nuove note prima del primo aggiornamento.
+
+## Interfaccia V0.21
+Icone SVG locali definite in `app.js`, con colore ereditato dal tema. Il logo originale rimane nei file PNG. La sezione Ultime novità mostra solo la versione installata; il changelog completo resta disponibile per gli aggiornamenti cumulativi e le release GitHub.
