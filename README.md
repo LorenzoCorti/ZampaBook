@@ -108,3 +108,6 @@ Per ogni nuova versione aggiungere una voce a `changelog.json` con `versionCode`
 
 ## Interfaccia V0.21
 Icone SVG locali definite in `app.js`, con colore ereditato dal tema. Il logo originale rimane nei file PNG. La sezione Ultime novità mostra solo la versione installata; il changelog completo resta disponibile per gli aggiornamenti cumulativi e le release GitHub.
+
+## Interfaccia V0.22
+Nel solo tema scuro, il verde salvia (#91B5A1) evidenzia le icone funzionali, le azioni principali e le selezioni. Sfondi, riquadri, testi ordinari e colori di avviso restano neutri o invariati. Il tema chiaro e il logo non cambiano.

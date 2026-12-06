@@ -63,3 +63,17 @@ nav .ui-icon{display:block;width:24px;height:24px;margin:0 auto 4px}
 .agenda-icon .ui-icon,.agenda-entry-symbol .ui-icon,.agenda-chevron .ui-icon{width:20px;height:20px}
 
 .brand-icon{width:26px;height:26px;object-fit:contain;vertical-align:-5px;border-radius:6px}
+
+/* V0.22: verde salvia come accento nel solo tema scuro. */
+:root[data-theme="dark"]{--dark-accent:#91B5A1;--dark-accent-ink:#182A21}
+[data-theme="dark"] button:not(.alt):not(.danger):not(.agenda-day){background:var(--dark-accent);color:var(--dark-accent-ink)}
+[data-theme="dark"] .tiles button:not(.alt):not(.danger){background:#222428;color:#eceef1}
+[data-theme="dark"] .tiles .ui-icon,[data-theme="dark"] .avatar .ui-icon,[data-theme="dark"] .agenda-icon.alt .ui-icon,[data-theme="dark"] .agenda-entry:not(.agenda-late) .agenda-entry-symbol .ui-icon{color:var(--dark-accent)}
+[data-theme="dark"] nav button:not(.alt):not(.danger):not(.agenda-day){background:transparent;color:#d7d9de}
+[data-theme="dark"] nav button.active:not(.alt):not(.danger):not(.agenda-day){background:#35383e;color:var(--dark-accent)}
+[data-theme="dark"] .agenda-smart{--agenda-accent:var(--dark-accent)}
+[data-theme="dark"] .agenda-grid .agenda-day.selected{color:var(--dark-accent-ink)}
+[data-theme="dark"] .agenda-day.selected .agenda-dot{background:var(--dark-accent-ink)}
+[data-theme="dark"] .agenda-day.today{outline-color:var(--dark-accent)}
+[data-theme="dark"] button:focus-visible,[data-theme="dark"] input:focus-visible,[data-theme="dark"] textarea:focus-visible,[data-theme="dark"] select:focus-visible,[data-theme="dark"] .agenda-entry summary:focus-visible{outline-color:var(--dark-accent)}
+[data-theme="dark"] #notificationform input[type="checkbox"]{accent-color:var(--dark-accent)}

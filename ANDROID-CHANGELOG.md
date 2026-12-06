@@ -1,3 +1,6 @@
+## ZampaBook 0.22
+- Verde salvia per le icone e le azioni principali del tema scuro, mantenendo gli sfondi neutri.
+
 ## ZampaBook 0.21
 - Nuove icone uniformi e leggibili in tema chiaro e scuro.
 - Nelle informazioni sull’app vengono mostrate solo le ultime novità.

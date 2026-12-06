@@ -1,5 +1,12 @@
 [
   {
+    "versionCode": 22,
+    "versionName": "0.22",
+    "notes": [
+      "Verde salvia per le icone e le azioni principali del tema scuro, mantenendo gli sfondi neutri."
+    ]
+  },
+  {
     "versionCode": 21,
     "versionName": "0.21",
     "notes": [
