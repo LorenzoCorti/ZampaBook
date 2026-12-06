@@ -9,7 +9,7 @@ export function readVersion(){
   if(!Number.isInteger(v.versionCode)||v.versionCode<1||v.versionCode>2100000000||typeof v.versionName!=='string'||!/^\d+\.\d+(\.\d+)?$/.test(v.versionName))throw Error('Versione non valida');
   return v;
 }
-const common=['index.html','style.css','theme.js','app.js','backup.js','storage.js','license.js','weights.js','pdf.js','pwa.js','native.js','android-updates.js','notifications.js','agenda.js','manifest.json','icon-192.png','icon-512.png','icon-maskable.png','LICENSE','COPYRIGHT.md'];
+const common=['index.html','changelog.json','changelog.js','style.css','theme.js','app.js','backup.js','storage.js','license.js','weights.js','pdf.js','pwa.js','native.js','android-updates.js','notifications.js','agenda.js','manifest.json','icon-192.png','icon-512.png','icon-maskable.png','LICENSE','COPYRIGHT.md'];
 export function buildWeb(platform){
   if(!['pwa','android'].includes(platform))throw Error('Piattaforma non valida');
   const dest=resolve(root,platform==='pwa'?'dist/pwa':'www');

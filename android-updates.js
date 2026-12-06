@@ -14,7 +14,7 @@ const ZBAndroidUpdates = (() => {
       const name = `ZampaBook-android-${code}.apk`;
       const url = `${base}${r.tag_name}/${name}`;
       if (!r.assets?.some(a => a.name === name && a.state === 'uploaded' && a.size > 0 && a.browser_download_url === url)) return [];
-      return [{code, url, title: String(r.name || r.tag_name), notes: String(r.body || '').slice(0,2000)}];
+      return [{code, url, title: String(r.name || r.tag_name), notes: String(r.body || '')}];
     }).sort((a,b) => b.code-a.code)[0] || null;
   }
   async function setup() {
@@ -49,7 +49,8 @@ const ZBAndroidUpdates = (() => {
         status.textContent = candidate ? `${version} · Aggiornamento disponibile` : `${version} · Nessun aggiornamento disponibile`;
         box.hidden = !candidate || (!manual && dismissed===candidate.code);
         if (candidate) {
-          info.textContent = `${candidate.title}\nVersione installata: ${installed.name}\n${candidate.notes}\nSalva le modifiche prima di aggiornare.`;
+          info.textContent = `${candidate.title}\nVersione installata: ${installed.name}\nSalva le modifiche prima di aggiornare.`;
+          ZBChangelog.show(ZBChangelog.androidNotes(candidate.notes, installed.name));
           apply.textContent = 'Scarica aggiornamento';
         }
       } catch (_) { candidate = null; box.hidden = true; status.textContent = `${version} · Verifica non riuscita. Riprova online.`; }

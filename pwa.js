@@ -22,12 +22,12 @@ function setupUpdates(reg){
   const seen=new WeakSet();
   function offer(worker,force=false){
     if(!worker||(!controller&&!reg.active)||(!force&&dismissed===worker)||applying||reloadRequired)return;
-    box.hidden=false;apply.disabled=false;later.hidden=false;
+    box.hidden=false;apply.disabled=false;later.hidden=false;ZBChangelog.show([]);
     info.textContent='Nuova versione disponibile. Salva eventuali modifiche prima di aggiornare.';
     status.textContent='Aggiornamento disponibile';
     const channel=new MessageChannel();
     const timer=setTimeout(()=>channel.port1.close(),2000);
-    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(reg.waiting===worker&&!reloadRequired&&!applying&&e.data?.version)info.textContent=`Nuova versione ${e.data.version} disponibile (attuale ${ZB_VERSION}). Salva eventuali modifiche prima di aggiornare.`};
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();if(reg.waiting===worker&&!reloadRequired&&!applying&&e.data?.version){ZBChangelog.show(ZBChangelog.between(e.data.notes,ZB_RELEASE.versionCode,e.data.versionCode));info.textContent=`Nuova versione ${e.data.version} disponibile (attuale ${ZB_VERSION}). Salva eventuali modifiche prima di aggiornare.`}};
     try{worker.postMessage({type:'GET_VERSION'},[channel.port2])}catch(e){clearTimeout(timer);channel.port1.close()}
   }
   function watch(worker){if(!worker||seen.has(worker))return;seen.add(worker);worker.addEventListener('statechange',()=>{if(worker.state==='installed')offer(reg.waiting||worker);if(worker.state==='redundant'&&!reg.waiting)status.textContent='Installazione non riuscita. Riprova online.'});if(worker.state==='installed')offer(reg.waiting||worker)}
@@ -37,7 +37,7 @@ function setupUpdates(reg){
     if(!next)return;
     const previous=controller;controller=next;
     if(applying){location.reload();return}
-    if(previous&&previous!==next){reloadRequired=true;box.hidden=false;later.hidden=true;apply.disabled=false;info.textContent='Aggiornamento attivato. Salva eventuali modifiche e ricarica ZampaBook.';apply.textContent='Ricarica app';status.textContent='Ricarica necessaria'}
+    if(previous&&previous!==next){reloadRequired=true;ZBChangelog.show([]);box.hidden=false;later.hidden=true;apply.disabled=false;info.textContent='Aggiornamento attivato. Salva eventuali modifiche e ricarica ZampaBook.';apply.textContent='Ricarica app';status.textContent='Ricarica necessaria'}
   });
   apply.addEventListener('click',()=>{
     if(!confirm('Hai salvato tutte le modifiche in corso? ZampaBook verrà ricaricato. Il database locale non verrà cancellato.'))return;

@@ -102,3 +102,6 @@ L'Agenda mantiene gli appuntamenti personalizzati esistenti e aggrega i richiami
 
 ## Agenda V0.19
 L'accesso dalla barra di navigazione ripristina la vista mensile sul giorno corrente, senza filtri. I punti nel calendario rappresentano gli eventi disponibili; selezionando un giorno si vedono i dettagli. Il pulsante Filtri apre un pannello dal basso; il filtro per pet compare solo con più animali. La vista elenco mostra gli eventi del mese selezionato. Toccare una riga per espandere note e azioni. Gli appuntamenti e i richiami sanitari mantengono le regole originali; nessuna modifica al database o ai promemoria.
+
+### Note di versione
+Per ogni nuova versione aggiungere una voce a `changelog.json` con `versionCode`, `versionName` e `notes` (testi brevi per l'utente). Le note sono incluse nelle build e nella cache offline PWA; il service worker in attesa comunica le proprie note alla versione installata. Il workflow Android genera `ANDROID-CHANGELOG.md` da questo file al momento della pubblicazione. Per generarlo localmente: `node scripts/release-notes.mjs > ANDROID-CHANGELOG.md`. Le versioni PWA precedenti alla 0.20 non possono mostrare le nuove note prima del primo aggiornamento.
