@@ -1,3 +1,7 @@
+## ZampaBook 0.25
+- Riordino delle pagine con pressione prolungata e trascinamento direttamente sulla card.
+- Anteprima del riordino, animazioni e scorrimento automatico; azioni raccolte nel menu.
+
 ## ZampaBook 0.24
 - Libretto sanitario con card riordinabili, anche tramite trascinamento.
 - Fotocamera e importazione multipla con anteprima, rotazione e ritaglio.

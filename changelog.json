@@ -1,5 +1,13 @@
 [
   {
+    "versionCode": 25,
+    "versionName": "0.25",
+    "notes": [
+      "Riordino delle pagine con pressione prolungata e trascinamento direttamente sulla card.",
+      "Anteprima del riordino, animazioni e scorrimento automatico; azioni raccolte nel menu."
+    ]
+  },
+  {
     "versionCode": 24,
     "versionName": "0.24",
     "notes": [
