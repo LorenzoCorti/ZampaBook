@@ -1,3 +1,8 @@
+## ZampaBook 0.24
+- Libretto sanitario con card riordinabili, anche tramite trascinamento.
+- Fotocamera e importazione multipla con anteprima, rotazione e ritaglio.
+- Scatti consecutivi, ordine conservato nei backup e nel PDF.
+
 ## ZampaBook 0.23
 - Nuova scheda personale del pet con dati anagrafici consultabili e microchip copiabile.
 - Collegamenti rapidi alle sezioni del pet e ai servizi di localizzazione configurati.
